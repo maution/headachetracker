@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#265d55">
+    <meta name="description" content="Calendario personal de dolores de cabeza y medicación">
+    <title>Dolores de cabeza</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23265d55'/%3E%3Ctext x='50' y='69' font-size='62' text-anchor='middle'%3E🤕%3C/text%3E%3C/svg%3E"
+    >
+    <link
+      rel="manifest"
+      href="data:application/manifest+json,%7B%22name%22%3A%22Dolores%20de%20cabeza%22%2C%22short_name%22%3A%22Dolores%22%2C%22lang%22%3A%22es%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f4ef%22%2C%22theme_color%22%3A%22%23265d55%22%7D"
+    >
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="view-login" class="view login-view" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="app-mark" aria-hidden="true">🤕</div>
+          <h1 id="login-title">Dolores de cabeza</h1>
+          <p class="muted">Introduce tu PIN para ver tus registros.</p>
+          <form id="login-form">
+            <label for="pin">PIN</label>
+            <input
+              id="pin"
+              name="pin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="current-password"
+              required
+            >
+            <p id="login-error" class="form-error" role="alert" hidden></p>
+            <button class="primary-button full-width" type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-today" class="view" aria-labelledby="today-heading" hidden>
+        <header class="view-header">
+          <p class="eyebrow">Hoy</p>
+          <h1 id="today-heading"></h1>
+        </header>
+
+        <div id="open-episode-banner" class="pain-banner" hidden>
+          <div>
+            <strong>¿Ya pasó el dolor?</strong>
+            <span id="open-episode-time"></span>
+          </div>
+          <button id="finish-episode-button" class="compact-button" type="button">Ya pasó</button>
+        </div>
+
+        <div class="quick-actions" aria-label="Registro rápido">
+          <button id="add-migtan-button" class="quick-button migtan-button" type="button">
+            <span>💊 Tomé Migtan</span>
+            <small id="migtan-today-summary">Hoy: 0 tomas</small>
+          </button>
+          <button id="add-flunarizina-button" class="quick-button flunarizina-button" type="button">
+            <span id="flunarizina-button-label">🌙 Tomé Flunarizina</span>
+          </button>
+          <button id="add-episode-button" class="quick-button episode-button" type="button">
+            <span>🤕 Registrar dolor de cabeza</span>
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <h2>Registros de hoy</h2>
+          <span id="today-record-count" class="count-badge"></span>
+        </div>
+        <div id="today-records" class="record-list"></div>
+      </section>
+
+      <section id="view-episode" class="view" aria-labelledby="episode-form-title" hidden>
+        <header class="form-header">
+          <button id="episode-back-button" class="icon-button" type="button" aria-label="Volver">‹</button>
+          <h1 id="episode-form-title">Registrar dolor</h1>
+        </header>
+
+        <form id="episode-form" class="episode-form">
+          <div id="intensity-field" class="intensity-field">
+            <label for="episode-intensity">Intensidad</label>
+            <output id="intensity-value" for="episode-intensity">5</output>
+            <input id="episode-intensity" name="intensity" type="range" min="0" max="10" step="1" value="5" required>
+            <div class="range-labels" aria-hidden="true"><span>0 · sin dolor</span><span>10 · máximo</span></div>
+          </div>
+
+          <fieldset>
+            <legend>Síntomas <span class="optional">(opcional)</span></legend>
+            <div id="symptom-chips" class="chips">
+              <button type="button" class="chip" data-value="Náusea" aria-pressed="false">Náusea</button>
+              <button type="button" class="chip" data-value="Vómito" aria-pressed="false">Vómito</button>
+              <button type="button" class="chip" data-value="Aura" aria-pressed="false">Aura</button>
+              <button type="button" class="chip" data-value="Sensibilidad a la luz" aria-pressed="false">Sensibilidad a la luz</button>
+              <button type="button" class="chip" data-value="Sensibilidad al ruido" aria-pressed="false">Sensibilidad al ruido</button>
+              <button type="button" class="chip" data-value="Mareo" aria-pressed="false">Mareo</button>
+            </div>
+          </fieldset>
+
+          <div class="two-column-fields">
+            <label>
+              Fecha
+              <input id="episode-date" name="date" type="date" required>
+            </label>
+            <label>
+              Hora de inicio <span class="optional">(opcional)</span>
+              <input id="episode-start-time" name="start_time" type="time">
+            </label>
+          </div>
+
+          <div class="end-time-row">
+            <label>
+              Hora de fin <span class="optional">(opcional)</span>
+              <input id="episode-end-time" name="end_time" type="time">
+            </label>
+            <label class="checkbox-label">
+              <input id="episode-ongoing" type="checkbox">
+              Todavía me duele
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Desencadenantes <span class="optional">(opcional)</span></legend>
+            <div id="trigger-chips" class="chips">
+              <button type="button" class="chip" data-value="Estrés" aria-pressed="false">Estrés</button>
+              <button type="button" class="chip" data-value="Dormí mal" aria-pressed="false">Dormí mal</button>
+              <button type="button" class="chip" data-value="Ayuno" aria-pressed="false">Ayuno</button>
+              <button type="button" class="chip" data-value="Alcohol" aria-pressed="false">Alcohol</button>
+              <button type="button" class="chip" data-value="Pantallas" aria-pressed="false">Pantallas</button>
+              <button type="button" class="chip" data-value="Clima" aria-pressed="false">Clima</button>
+            </div>
+          </fieldset>
+
+          <label>
+            Notas <span class="optional">(opcional)</span>
+            <textarea id="episode-notes" name="notes" rows="3" placeholder="Algo que quieras recordar"></textarea>
+          </label>
+
+          <p id="episode-form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button id="episode-cancel-button" class="secondary-button" type="button">Cancelar</button>
+            <button class="primary-button" type="submit">Guardar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="view-calendar" class="view calendar-view" aria-labelledby="calendar-heading" hidden>
+        <header class="view-header calendar-header">
+          <p class="eyebrow">Calendario</p>
+          <h1 id="calendar-heading">Seguimiento mensual</h1>
+        </header>
+
+        <div class="month-nav">
+          <button id="previous-month-button" class="icon-button" type="button" aria-label="Mes anterior">‹</button>
+          <h2 id="calendar-month-title"></h2>
+          <button id="next-month-button" class="icon-button" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+
+        <div class="calendar-card">
+          <div class="weekday-row" aria-hidden="true">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendario mensual"></div>
+        </div>
+
+        <section id="calendar-detail" class="day-detail" aria-labelledby="day-detail-title" hidden>
+          <div class="section-heading">
+            <h2 id="day-detail-title"></h2>
+            <span id="day-record-count" class="count-badge"></span>
+          </div>
+          <div class="day-add-actions">
+            <button id="day-add-episode" class="secondary-button" type="button">+ Dolor</button>
+            <button id="day-add-migtan" class="secondary-button" type="button">+ Migtan</button>
+            <button id="day-add-flunarizina" class="secondary-button" type="button">+ Flunarizina</button>
+          </div>
+          <div id="day-records" class="record-list"></div>
+        </section>
+
+        <section id="month-summary" class="month-summary" aria-labelledby="month-summary-title">
+          <h2 id="month-summary-title">Resumen del mes</h2>
+          <div class="summary-grid">
+            <p><strong id="summary-pain-days">0</strong><span>Días con dolor</span></p>
+            <p><strong id="summary-migtan">0</strong><span>Tomas de Migtan</span></p>
+            <p><strong id="summary-flunarizina">0 de 0</strong><span>Noches con Flunarizina</span></p>
+          </div>
+          <p id="overuse-warning" class="warning" hidden>
+            ⚠️ Más de 10 Migtan este mes — coméntalo con tu médico (riesgo de cefalea por sobreuso)
+          </p>
+        </section>
+
+        <div class="calendar-actions">
+          <button id="print-button" class="secondary-button" type="button">🖨️ Imprimir / PDF</button>
+          <button id="export-button" class="primary-button" type="button">⬇️ Exportar CSV</button>
+        </div>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal" hidden>
+      <button type="button" data-view="today" aria-current="page"><span aria-hidden="true">☀️</span>Hoy</button>
+      <button type="button" data-view="calendar"><span aria-hidden="true">📅</span>Calendario</button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
