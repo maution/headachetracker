@@ -1,0 +1,37 @@
+{
+  "name": "headachetracker",
+  "version": "1.0.0",
+  "description": "Calendario personal de dolores de cabeza para Cloudflare Workers y D1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply headachetracker --local",
+    "db:migrate:remote": "wrangler d1 migrations apply headachetracker --remote"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maution/headachetracker.git"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "d1",
+    "hono"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/maution/headachetracker/issues"
+  },
+  "homepage": "https://github.com/maution/headachetracker#readme",
+  "dependencies": {
+    "hono": "^4.12.27"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.107.0"
+  }
+}

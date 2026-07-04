@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "headachetracker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-04",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "headachetracker",
+      "database_id": "PLACEHOLDER-REEMPLAZAR-AL-DESPLEGAR"
+    }
+  ]
+}
+
