@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "test": "npm run typecheck && node --check public/app.js",
     "typecheck": "tsc --noEmit",
     "db:migrate:local": "wrangler d1 migrations apply headachetracker --local",
     "db:migrate:remote": "wrangler d1 migrations apply headachetracker --remote"
